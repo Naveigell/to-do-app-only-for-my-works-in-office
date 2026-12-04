@@ -1,0 +1,17 @@
+# Build output
+target/
+
+# Local databases (user data)
+*.db
+*.db-journal
+*.sqlite
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json
