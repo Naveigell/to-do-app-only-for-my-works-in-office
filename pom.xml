@@ -20,6 +20,13 @@
       <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
       <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version></plugin>
       <plugin>
+        <artifactId>maven-dependency-plugin</artifactId><version>3.8.1</version>
+        <executions><execution>
+          <phase>package</phase><goals><goal>copy-dependencies</goal></goals>
+          <configuration><outputDirectory>${project.build.directory}/libs</outputDirectory><includeScope>runtime</includeScope></configuration>
+        </execution></executions>
+      </plugin>
+      <plugin>
         <groupId>org.openjfx</groupId><artifactId>javafx-maven-plugin</artifactId><version>0.0.8</version>
         <configuration><mainClass>com.example.todo.TodoApplication</mainClass></configuration>
       </plugin>

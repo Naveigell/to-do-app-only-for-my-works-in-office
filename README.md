@@ -29,6 +29,38 @@ Cross-platform desktop to-do app (Windows, macOS, Linux) built with JavaFX and l
 mvn javafx:run
 ```
 
+## Windows packaging
+
+JDK 21 and Maven are required to build; end users do not need Java. The installer and app icon come from `src/main/resources/icons`.
+
+Run from the project root. `-ExecutionPolicy Bypass` applies to this run only; it does not change the system policy.
+
+```powershell
+# Portable app folder: target\installer\dist\TodoApp
+powershell.exe -ExecutionPolicy Bypass -File .\scripts\package.ps1
+
+# Installer: target\installer\dist\TodoApp-1.0.0.exe (or -Type msi)
+powershell.exe -ExecutionPolicy Bypass -File .\scripts\package.ps1 -Type exe
+```
+
+- `exe` and `msi` need [WiX Toolset 3](https://wixtoolset.org/) with its `bin` directory on PATH.
+- Remove `target\installer` manually before rebuilding; the script refuses to overwrite it.
+- The installer is unsigned, so Windows SmartScreen may warn on first run.
+
+### Publish a GitHub release
+
+1. Build the `.exe` installer as above.
+2. On GitHub: **Releases → Draft a new release**, choose or create a tag such as `v1.0.0`.
+3. Under **Attach binaries**, upload `target\installer\dist\TodoApp-1.0.0.exe`.
+4. Click **Publish release**.
+
+### Uninstall
+
+1. Exit the app from its system tray menu.
+2. Open **Settings → Apps**, select **TodoApp**, click **Uninstall**.
+
+Uninstalling keeps your data in `%USERPROFILE%\.todo-app\todos.db`. Delete that folder yourself to remove it.
+
 ## Test
 
 ```bash
